@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BD earning - বিশ্বস্ত অনলাইন ইনকাম প্ল্যাটফর্ম</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Inter for crisp Bengali typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            88theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#13315c',
+                            900: '#0f294a',
+                            950: '#0a1d36',
+                        },
+                        bkash: '#e2136e'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #e9edf2;
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Mobile App Container Simulation on Desktop, Full Width on Mobile */
+        .app-shell {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: #f4f6f9;
+            position: relative;
+            box-shadow: 0 0 25px rgba(15, 41, 74, 0.08);
+            padding-bottom: 84px;
+        }
+        .card-shadow {
+            box-shadow: 0 2px 12px rgba(15, 41, 74, 0.05);
+        }
+        .navy-gradient {
+            background: linear-gradient(135deg, #13315c 0%, #0b203c 100%);
+        }
+        .silver-card-gradient {
+            background: linear-gradient(125deg, #ffffff 45%, #d6e0ec 78%, #345276 100%);
+        }
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 18s linear infinite;
+        }
+        /* Hide scrollbars cleanly */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased select-none">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-11/12 max-w-[420px] pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- Main App Shell -->
+    <div class="app-shell overflow-x-hidden">
+
+        <!-- ==================== AUTHENTICATION SCREEN ==================== -->
+        <div id="auth-screen" class="min-h-screen flex flex-col justify-center px-5 py-8 bg-[#f4f6f9] hidden">
+            <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-100">
+                <!-- Custom SVG Logo for BD earning -->
+                <div class="flex flex-col items-center mb-6">
+                    <div class="w-20 h-20 rounded-2xl navy-gradient flex items-center justify-center shadow-lg mb-3 relative overflow-hidden">
+                        <svg viewBox="0 0 100 100" class="w-14 h-14">
+                            <circle cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="180 60"/>
+                            <path d="M28 65 L42 48 L54 56 L72 34" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="72" cy="34" r="4" fill="#fbbf24"/>
+                            <text x="50" y="82" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold" font-family="Inter, sans-serif">BD</text>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-[#0f294a] tracking-tight">BD earning</h1>
+                    <p class="text-sm text-slate-500 mt-1 text-center">নতুন অ্যাকাউন্ট খুললেই পাচ্ছেন <span class="font-bold text-emerald-600">১০০ টাকা</span> ফ্রি বোনাস!</p>
+                </div>
+
+                <!-- Toggle Login / Register -->
+                <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-5">
+                    <button id="tab-btn-register" onclick="switchAuthMode('register')" class="py-2.5 text-sm font-semibold rounded-lg bg-[#13315c] text-white transition">নতুন অ্যাকাউন্ট</button>
+                    <button id="tab-btn-login" onclick="switchAuthMode('login')" class="py-2.5 text-sm font-semibold rounded-lg text-slate-600 transition">লগইন করুন</button>
+                </div>
+
+                <!-- Auth Form -->
+                <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                    <div id="name-field-group">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">আপনার পূর্ণ নাম</label>
+                        <input type="text" id="auth-name" placeholder="যেমন: মো: রাকিব হাসান" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#13315c] text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">মোবাইল নাম্বার (১১ ডিজিট)</label>
+                        <input type="tel" id="auth-phone" required maxlength="11" placeholder="01XXXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#13315c] text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">পাসওয়ার্ড</label>
+                        <input type="password" id="auth-password" required minlength="4" placeholder="কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড দিন" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#13315c] text-sm">
+                    </div>
+
+                    <div id="ref-field-group">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">রেফারেল কোড (ঐচ্ছিক)</label>
+                        <input type="text" id="auth-ref" placeholder="রেফার কোড থাকলে লিখুন" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#13315c] text-sm">
+                    </div>
+
+                    <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-xl navy-gradient text-white font-bold text-base shadow-md active:scale-[0.99] transition">
+                        অ্যাকাউন্ট খুলুন ও ১০০ টাকা বোনাস নিন
+                    </button>
+                </form>
+
+                <div class="mt-5 pt-4 border-t border-slate-100 text-center">
+                    <p class="text-xs text-slate-500">যেকোনো প্রয়োজনে টেলিগ্রাম সাপোর্ট: <span class="font-bold text-[#13315c]">01622932025</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MAIN LOGGED-IN APP ==================== -->
+        <div id="main-app" class="hidden">
+
+            <!-- Top App Bar -->
+            <header class="bg-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <!-- Custom Brand Logo SVG -->
+                    <div class="w-9 h-9 rounded-xl navy-gradient flex items-center justify-center shadow-sm">
+                        <svg viewBox="0 0 100 100" class="w-7 h-7">
+                            <circle cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="180 60"/>
+                            <path d="M28 65 L42 48 L54 56 L72 34" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="50" y="83" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">BD</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-[#0f294a] leading-none">BD earning</h1>
+                        <span class="text-[11px] text-emerald-600 font-medium">অফিশিয়াল ইনকাম প্ল্যাটফর্ম</span>
+                    </div>
+                </div>
+                <button onclick="openTelegramModal()" class="flex items-center gap-1.5 bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-full text-xs font-semibold active:scale-95 transition">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.07.02.21 0 .32z"/></svg>
+                    সাপোর্ট
+                </button>
+            </header>
+
+            <!-- ==================== TAB 1: HOME (হোম) ==================== -->
+            <section id="view-home" class="p-4 space-y-4">
+                <!-- Top Navy Banner (Matches Screenshot 5) -->
+                <div onclick="openModal('modal-guide')" class="navy-gradient rounded-2xl p-4 flex items-center justify-between text-white cursor-pointer shadow-md active:scale-[0.99] transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-bold">কিভাবে দ্রুত টাকা আয় করা যায়!</h2>
+                            <p class="text-xs text-slate-200">বিস্তারিত নিয়মাবলী জানতে এখানে ক্লিক করুন</p>
+                        </div>
+                    </div>
+                    <svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </div>
+
+                <!-- Notice Marquee Bar (Matches Screenshot 5) -->
+                <div class="bg-white rounded-xl px-3 py-2 border border-indigo-100 flex items-center gap-2 card-shadow overflow-hidden">
+                    <svg class="w-5 h-5 text-[#13315c] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+                    <div class="overflow-hidden w-full">
+                        <p class="animate-marquee text-xs font-medium text-slate-700">
+                            স্বাগতম BD earning-এ! নতুন অ্যাকাউন্ট খুললেই ১০০ টাকা ফ্রি বোনাস। শুধুমাত্র বিকাশে সেন্ড মানি (01622932025) করে ভিআইপি প্ল্যান আনলক করুন। ১০ জন বন্ধুকে রেফার করলে ৫,০০০ টাকা বোনাস!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4 Quick Action Buttons (Matches Screenshot 5) -->
+                <div class="grid grid-cols-4 gap-2 bg-white p-3.5 rounded-2xl card-shadow">
+                    <button onclick="openModal('modal-recharge')" class="flex flex-col items-center gap-1.5 p-1.5 rounded-xl hover:bg-slate-50 active:scale-95 transition">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-[#13315c] flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-700">রিচার্জ</span>
+                    </button>
+
+                    <button onclick="openModal('modal-withdraw')" class="flex flex-col items-center gap-1.5 p-1.5 rounded-xl hover:bg-slate-50 active:scale-95 transition">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-700 text-center leading-tight">টাকা উত্তোলন</span>
+                    </button>
+
+                    <button onclick="openModal('modal-certificates')" class="flex flex-col items-center gap-1.5 p-1.5 rounded-xl hover:bg-slate-50 active:scale-95 transition">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-700 text-center leading-tight">সার্টিফিকেট</span>
+                    </button>
+
+                    <button onclick="switchTab('team')" class="flex flex-col items-center gap-1.5 p-1.5 rounded-xl hover:bg-slate-50 active:scale-95 transition">
+                        <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-700 text-center leading-tight">আমন্ত্রণ জানান</span>
+                    </button>
+                </div>
+
+                <!-- Special Promo Banner: Refer 10 friends -> 5000 Tk -->
+                <div onclick="switchTab('team')" class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl p-4 text-white shadow-sm flex items-center justify-between cursor-pointer">
+                    <div>
+                        <span class="bg-white/20 text-[11px] font-bold px-2.5 py-0.5 rounded-full">বিশেষ অফার</span>
+                        <h3 class="text-base font-bold mt-1">১০ জন বন্ধুকে রেফার করলেই ৫,০০০ টাকা!</h3>
+                        <p class="text-xs text-amber-50 mt-0.5">আপনার রেফার লিংক শেয়ার করে আজই বোনাস জিতুন</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center shrink-0 font-bold text-sm">
+                        ৳৫০০০
+                    </div>
+                </div>
+
+                <!-- Telegram Support Channel Card -->
+                <div class="bg-white rounded-2xl p-4 card-shadow border border-sky-100">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full bg-sky-500 text-white flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.07.02.21 0 .32z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-[#0f294a]">অফিশিয়াল টেলিগ্রাম সাপোর্ট গ্রুপ</h3>
+                                <p class="text-xs text-slate-500">নাম্বার: <span class="font-bold text-sky-700">01622932025</span> (যেকোনো সমস্যায় মেসেজ দিন)</p>
+                            </div>
+                        </div>
+                        <button onclick="openTelegramModal()" class="bg-[#13315c] text-white text-xs font-semibold px-3.5 py-2 rounded-xl active:scale-95 transition">
+                            যুক্ত হন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Message Center (বার্তা কেন্দ্র - Matches Screenshot 5) -->
+                <div class="bg-white rounded-2xl p-4 card-shadow">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                        <h3 class="text-base font-bold text-[#0f294a]">বার্তা কেন্দ্র</h3>
+                        <button onclick="openModal('modal-task-details')" class="text-xs font-semibold text-[#13315c]">প্ল্যান বিবরণ দেখুন &gt;</button>
+                    </div>
+                    <div id="message-center-list" class="divide-y divide-slate-100 mt-1">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: TASKS (টাস্ক) ==================== -->
+            <section id="view-tasks" class="p-4 space-y-4 hidden">
+                <div class="bg-white rounded-2xl p-4 card-shadow flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-[#0f294a]">দৈনিক ভিআইপি টাস্ক</h2>
+                        <p class="text-xs text-slate-500">আপনার আনলক করা প্ল্যানের কাজ সম্পন্ন করে আয় বুঝে নিন</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[11px] text-slate-400 block">আজকের আয়</span>
+                        <span id="tasks-today-earned" class="text-base font-bold text-emerald-600">৳ 0</span>
+                    </div>
+                </div>
+
+                <!-- Active Unlocked Plans List -->
+                <div id="active-tasks-container" class="space-y-3">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: TEAM (দল / টিম) ==================== -->
+            <section id="view-team" class="p-4 space-y-4 hidden">
+                <div class="bg-white py-3 px-4 rounded-2xl text-center card-shadow">
+                    <h2 class="text-lg font-bold text-[#0f294a]">দল ও রেফারেল</h2>
+                </div>
+
+                <!-- Team Income Card (Matches Screenshot 3) -->
+                <div class="bg-white rounded-2xl p-5 card-shadow">
+                    <h3 class="text-base font-bold text-[#0f294a] mb-4">টিমের আয়</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <div id="team-income-val" class="text-2xl font-bold text-[#0f294a]">৳ 0</div>
+                            <div class="text-xs text-slate-500 mt-0.5">টিমের আয়</div>
+                        </div>
+                        <div>
+                            <div id="team-members-val" class="text-2xl font-bold text-[#0f294a]">0</div>
+                            <div class="text-xs text-slate-500 mt-0.5">মোট সদস্য</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10 Friend Referral 5000 Tk Milestone Card -->
+                <div class="navy-gradient rounded-2xl p-5 text-white shadow-md">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full">রেফারেল বোনাস লক্ষ্য</span>
+                        <span id="ref-progress-text" class="text-xs font-bold text-amber-300">০ / ১০ জন</span>
+                    </div>
+                    <h3 class="text-base font-bold">১০ জন বন্ধুকে রেফার করলে বোনাস পাবেন ৫,০০০ টাকা!</h3>
+                    <div class="w-full bg-white/20 h-2.5 rounded-full mt-3 overflow-hidden">
+                        <div id="ref-progress-bar" class="bg-amber-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between">
+                        <p class="text-[11px] text-slate-200">প্রতি সফল রেফারে টিম কমিশন যুক্ত হবে</p>
+                        <button id="claim-ref-bonus-btn" onclick="claimReferralMilestone()" class="bg-amber-400 text-slate-900 font-bold text-xs px-3.5 py-1.5 rounded-lg active:scale-95 transition">
+                            বোনাস দাবি করুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Referral Link & Code Card (Matches Screenshot 3) -->
+                <div class="bg-white rounded-2xl p-5 card-shadow space-y-3">
+                    <h3 class="text-base font-bold text-[#0f294a]">আপনার রেফারেল লিঙ্ক</h3>
+                    
+                    <div class="flex items-center bg-slate-100 rounded-xl overflow-hidden border border-slate-200">
+                        <input id="ref-link-input" type="text" readonly class="w-full bg-transparent px-3.5 py-3 text-xs text-slate-700 font-medium focus:outline-none">
+                        <button onclick="copyText('ref-link-input', 'রেফারেল লিঙ্ক কপি হয়েছে!')" class="bg-[#16a34a] text-white font-bold text-xs px-5 py-3.5 shrink-0 active:opacity-90">
+                            কপি
+                        </button>
+                    </div>
+
+                    <div class="flex items-center bg-slate-100 rounded-xl overflow-hidden border border-slate-200">
+                        <input id="ref-code-input" type="text" readonly class="w-full bg-transparent px-3.5 py-3 text-sm text-slate-800 font-bold focus:outline-none">
+                        <button onclick="copyText('ref-code-input', 'রেফারেল কোড কপি হয়েছে!')" class="bg-[#16a34a] text-white font-bold text-xs px-5 py-3.5 shrink-0 active:opacity-90">
+                            কপি
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ABC Commission Explanation Card (Matches Screenshot 3) -->
+                <div class="bg-white rounded-2xl p-5 card-shadow space-y-2.5 text-sm text-slate-600 leading-relaxed">
+                    <h4 class="font-bold text-[#0f294a]">ABC সম্পর্ক কী?</h4>
+                    <p>যারা আপনার আমন্ত্রণ লিঙ্কের মাধ্যমে যোগদান করবেন, তারা আপনার <strong>A স্তরের</strong> অধস্তন হিসেবে গণ্য হবেন (১০% কমিশন)।</p>
+                    <p>যারা আপনার A স্তরের অধস্তনের আমন্ত্রণ লিঙ্কের মাধ্যমে যোগদান করবেন, তারা আপনার <strong>B স্তরের</strong> অধস্তন হবেন (৫% কমিশন)।</p>
+                    <p>যারা আপনার B স্তরের অধস্তনের আমন্ত্রণ লিঙ্কের মাধ্যমে যোগদান করবেন, তারা আপনার <strong>C স্তরের</strong> অধস্তন হবেন (২% কমিশন)।</p>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 4: VIP PLANS / INVEST (বিনিয়োগ) ==================== -->
+            <section id="view-invest" class="p-4 space-y-4 hidden">
+                <div class="bg-white py-3.5 px-4 rounded-2xl text-center card-shadow">
+                    <h2 class="text-lg font-bold text-[#0f294a]">জনপ্রিয় ভিআইপি প্ল্যানসমূহ</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">পছন্দের প্ল্যান আনলক করে প্রতিদিন নিশ্চিত আয় করুন</p>
+                </div>
+
+                <!-- VIP Plans Container (Matches Screenshot 4) -->
+                <div id="vip-plans-list" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+            <!-- ==================== TAB 5: ACCOUNT (অ্যাকাউন্ট / আমার) ==================== -->
+            <section id="view-account" class="p-4 space-y-4 hidden">
+                
+                <!-- Top Profile Header Card (Matches Screenshot 1 & 2) -->
+                <div class="silver-card-gradient rounded-2xl p-4 card-shadow flex items-center gap-3.5 border border-white">
+                    <div class="w-16 h-16 rounded-full navy-gradient flex items-center justify-center shrink-0 shadow-md border-2 border-white">
+                        <svg viewBox="0 0 100 100" class="w-11 h-11">
+                            <circle cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="180 60"/>
+                            <path d="M28 65 L42 48 L54 56 L72 34" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="50" y="83" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">BD</text>
+                        </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="inline-flex items-center gap-1.5 bg-[#0f294a] text-white text-xs font-bold px-3 py-1 rounded-full mb-1">
+                            <span class="text-amber-400">👑</span>
+                            <span id="acc-vip-badge">VIP সদস্য</span>
+                        </div>
+                        <div class="text-sm font-bold text-[#0f294a] truncate" id="acc-user-name">ব্যবহারকারী</div>
+                        <div class="text-xs font-semibold text-slate-700">হিসাব: <span id="acc-user-phone" class="text-[#13315c]">01XXXXXXXXX</span></div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">সক্রিয় প্ল্যান: <span id="acc-active-count" class="font-bold text-emerald-700">0 টি</span></div>
+                    </div>
+                </div>
+
+                <!-- Deep Navy Total Income Card (Matches Screenshot 1) -->
+                <div class="navy-gradient rounded-2xl p-5 text-white shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-semibold text-slate-200">মোট আয়</span>
+                        <button onclick="openModal('modal-records')" class="bg-white text-[#0f294a] text-xs font-bold px-4 py-1.5 rounded-full shadow-sm active:scale-95 transition">
+                            বিল
+                        </button>
+                    </div>
+                    
+                    <div class="text-center my-3">
+                        <span id="acc-total-income" class="text-4xl font-bold tracking-tight">100</span>
+                        <span class="text-sm font-medium text-slate-300 ml-1">Tk</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 text-center pt-2 border-t border-white/10">
+                        <div>
+                            <div id="acc-task-income" class="text-lg font-bold">0</div>
+                            <div class="text-xs text-slate-300">টাস্ক সুবিধা</div>
+                        </div>
+                        <div>
+                            <div id="acc-team-income" class="text-lg font-bold">0</div>
+                            <div class="text-xs text-slate-300">টিম কমিশন</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 text-center mt-4 pt-3 border-t border-white/10">
+                        <div>
+                            <div class="text-[11px] text-slate-300">আজকের কাজের পুরস্কার</div>
+                            <div id="acc-today-reward" class="text-sm font-bold mt-0.5">Tk 0</div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-slate-300">আজকের টিম কমিশন</div>
+                            <div class="text-sm font-bold mt-0.5">Tk 0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Wallet & Income Wallet Card (Matches Screenshot 1) -->
+                <div class="bg-white rounded-2xl p-4 card-shadow grid grid-cols-2 divide-x divide-slate-100 text-center">
+                    <div class="px-2">
+                        <div id="acc-personal-wallet" class="text-lg font-bold text-[#0f294a]">Tk 100</div>
+                        <div class="text-xs text-slate-500 mt-0.5">ব্যক্তিগত ওয়ালেট</div>
+                    </div>
+                    <div class="px-2">
+                        <div id="acc-income-wallet" class="text-lg font-bold text-emerald-600">Tk 100</div>
+                        <div class="text-xs text-slate-500 mt-0.5">আয় ওয়ালেট</div>
+                    </div>
+                </div>
+
+                <!-- Quick Recharge & Withdraw Strip -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="openModal('modal-recharge')" class="bg-[#13315c] text-white py-3 rounded-xl font-bold text-sm shadow-sm active:scale-95 transition">
+                        + রিচার্জ করুন
+                    </button>
+                    <button onclick="openModal('modal-withdraw')" class="bg-emerald-600 text-white py-3 rounded-xl font-bold text-sm shadow-sm active:scale-95 transition">
+                        টাকা উত্তোলন
+                    </button>
+                </div>
+
+                <!-- Menu List (Matches Screenshot 1) -->
+                <div class="bg-white rounded-2xl card-shadow divide-y divide-slate-100 overflow-hidden">
+                    <button onclick="openRecordsTab('recharge')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-[#13315c]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                            <span class="text-sm font-semibold text-slate-700">রিচার্জ রেকর্ড</span>
+                        </div>
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <button onclick="openRecordsTab('withdraw')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-[#13315c]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            <span class="text-sm font-semibold text-slate-700">প্রত্যাহারের রেকর্ড</span>
+                        </div>
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <button onclick="openModal('modal-task-details')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-[#13315c]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                            <span class="text-sm font-semibold text-slate-700">টাস্কের বিবরণ</span>
+                        </div>
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <button onclick="openModal('modal-certificates')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-[#13315c]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            <span class="text-sm font-semibold text-slate-700">কোম্পানি সার্টিফিকেট ও তথ্য</span>
+                        </div>
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <button onclick="openTelegramModal()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-sky-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.07.02.21 0 .32z"/></svg>
+                            <span class="text-sm font-semibold text-slate-700">টেলিগ্রাম সাপোর্ট (01622932025)</span>
+                        </div>
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <button onclick="handleLogout()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-red-50 transition">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                            <span class="text-sm font-bold text-red-500">লগআউট</span>
+                        </div>
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== FIXED BOTTOM NAVIGATION BAR ==================== -->
+            <nav class="fixed bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-slate-200 px-1 py-2 z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+                <div class="grid grid-cols-5 items-center text-center">
+                    <button onclick="switchTab('home')" id="nav-home" class="nav-item flex flex-col items-center justify-center gap-1 py-1 text-[#13315c]">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        <span class="text-[11px] font-bold">হোম</span>
+                    </button>
+
+                    <button onclick="switchTab('tasks')" id="nav-tasks" class="nav-item flex flex-col items-center justify-center gap-1 py-1 text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span class="text-[11px] font-semibold">টাস্ক</span>
+                    </button>
+
+                    <button onclick="switchTab('team')" id="nav-team" class="nav-item flex flex-col items-center justify-center gap-1 py-1 text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        <span class="text-[11px] font-semibold">দল</span>
+                    </button>
+
+                    <button onclick="switchTab('invest')" id="nav-invest" class="nav-item flex flex-col items-center justify-center gap-1 py-1 text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        <span class="text-[11px] font-semibold">বিনিয়োগ</span>
+                    </button>
+
+                    <button onclick="switchTab('account')" id="nav-account" class="nav-item flex flex-col items-center justify-center gap-1 py-1 text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        <span class="text-[11px] font-semibold">অ্যাকাউন্ট</span>
+                    </button>
+                </div>
+            </nav>
+
+        </div>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- 1. RECHARGE MODAL (শুধুমাত্র বিকাশে সেন্ড মানি) -->
+    <div id="modal-recharge" class="fixed inset-0 bg-black/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto animate-slide-up">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-[#0f294a]">ব্যালেন্স রিচার্জ করুন</h3>
+                <button onclick="closeModal('modal-recharge')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            </div>
+
+            <!-- Strict Notice: Only bKash & Only Send Money -->
+            <div class="mt-4 bg-pink-50 border border-pink-200 rounded-2xl p-3.5">
+                <div class="flex items-center gap-2 text-[#e2136e] font-bold text-sm">
+                    <span class="bg-[#e2136e] text-white text-[11px] px-2 py-0.5 rounded-md">শুধুমাত্র বিকাশে</span>
+                    <span>শুধুমাত্র সেন্ড মানি (Send Money) করুন</span>
+                </div>
+                <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                    নিচের বিকাশ পার্সোনাল নাম্বারে <strong>সেন্ড মানি (Send Money)</strong> করে ট্রানজেকশন আইডি (TrxID) সাবমিট করুন। সর্বনিম্ন রিচার্জ <strong>১,০০০ টাকা</strong>।
+                </p>
+
+                <!-- Official Number Box -->
+                <div class="mt-3 bg-white rounded-xl p-3 border border-pink-200 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">অফিশিয়াল বিকাশ নাম্বার (সেন্ড মানি)</span>
+                        <input id="merchant-bkash-num" type="text" readonly value="01622932025" class="text-lg font-bold text-[#e2136e] bg-transparent focus:outline-none w-36">
+                    </div>
+                    <button type="button" onclick="copyText('merchant-bkash-num', 'বিকাশ নাম্বার 01622932025 কপি হয়েছে!')" class="bg-[#e2136e] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm active:scale-95 transition">
+                        নাম্বার কপি
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Amount Buttons -->
+            <div class="mt-4">
+                <label class="block text-xs font-bold text-slate-600 mb-2">রিচার্জের পরিমাণ নির্বাচন করুন (সর্বনিম্ন ১০০০ টাকা)</label>
+                <div class="grid grid-cols-4 gap-2 mb-3">
+                    <button type="button" onclick="setRechargeAmount(1000)" class="py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#0f294a] hover:bg-slate-50">৳ ১,০০০</button>
+                    <button type="button" onclick="setRechargeAmount(3000)" class="py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#0f294a] hover:bg-slate-50">৳ ৩,০০০</button>
+                    <button type="button" onclick="setRechargeAmount(5000)" class="py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#0f294a] hover:bg-slate-50">৳ ৫,০০০</button>
+                    <button type="button" onclick="setRechargeAmount(10000)" class="py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#0f294a] hover:bg-slate-50">৳ ১০,০০০</button>
+                </div>
+            </div>
+
+            <form onsubmit="handleRechargeSubmit(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">রিচার্জের পরিমাণ (টাকা)</label>
+                    <input type="number" id="recharge-amount" min="1000" required placeholder="সর্বনিম্ন 1000 টাকা লিখুন" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold focus:outline-none focus:border-[#e2136e]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">যে বিকাশ নাম্বার থেকে সেন্ড মানি করেছেন</label>
+                    <input type="tel" id="recharge-sender" maxlength="11" required placeholder="আপনার বিকাশ নাম্বার দিন" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#e2136e]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">বিকাশ ট্রানজেকশন আইডি (TrxID)</label>
+                    <input type="text" id="recharge-trxid" required placeholder="যেমন: BGH78K92LM" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm uppercase focus:outline-none focus:border-[#e2136e]">
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-[#e2136e] text-white font-bold text-sm shadow-md active:scale-[0.99] transition">
+                    বিকাশ সেন্ড মানি নিশ্চিত করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. WITHDRAW MODAL (সর্বনিম্ন ২০০ টাকা, নিজস্ব নাম্বার) -->
+    <div id="modal-withdraw" class="fixed inset-0 bg-black/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-[#0f294a]">টাকা উত্তোলন (Withdraw)</h3>
+                <button onclick="closeModal('modal-withdraw')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            </div>
+
+            <div class="mt-4 bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-center justify-between">
+                <div>
+                    <span class="text-xs text-emerald-800 block">উত্তোলনযোগ্য ব্যালেন্স</span>
+                    <span id="withdraw-available-bal" class="text-xl font-bold text-emerald-700">৳ 100</span>
+                </div>
+                <span class="text-xs font-semibold bg-white text-emerald-700 px-3 py-1 rounded-full border border-emerald-200">সর্বনিম্ন ২০০ টাকা</span>
+            </div>
+
+            <form onsubmit="handleWithdrawSubmit(event)" class="space-y-3.5 mt-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">পেমেন্ট মাধ্যম</label>
+                    <div class="px-4 py-2.5 rounded-xl bg-pink-50 border border-pink-200 text-[#e2136e] font-bold text-sm flex items-center justify-between">
+                        <span>বিকাশ (bKash Personal)</span>
+                        <span class="text-xs bg-[#e2136e] text-white px-2 py-0.5 rounded">সক্রিয়</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">আপনার নিজস্ব বিকাশ নাম্বার দিন</label>
+                    <input type="tel" id="withdraw-phone" maxlength="11" required placeholder="01XXXXXXXXX (নিজস্ব নাম্বার)" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-[#13315c]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">উত্তোলনের পরিমাণ (সর্বনিম্ন ২০০ টাকা)</label>
+                    <input type="number" id="withdraw-amount" min="200" required placeholder="সর্বনিম্ন 200 টাকা লিখুন" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold focus:outline-none focus:border-[#13315c]">
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl navy-gradient text-white font-bold text-sm shadow-md active:scale-[0.99] transition">
+                    উত্তোলন অনুরোধ পাঠান
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. TASK DETAILS MODAL (টাস্কের বিবরণ - Plan Income Table) -->
+    <div id="modal-task-details" class="fixed inset-0 bg-black/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-[#0f294a]">টাস্কের বিবরণ ও ভিআইপি প্ল্যান চার্ট</h3>
+                <button onclick="closeModal('modal-task-details')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            </div>
+
+            <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                <strong>BD earning</strong>-এ প্রতিটি ভিআইপি প্ল্যানের মেয়াদ ৩৬৫ দিন। নিচের তালিকা অনুযায়ী প্ল্যান কিনে প্রতিদিন টাস্ক সম্পন্ন করে সরাসরি আয় করুন:
+            </p>
+
+            <div id="task-details-breakdown" class="mt-4 space-y-2.5">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="mt-4 bg-blue-50 p-3.5 rounded-xl text-xs text-[#0f294a] space-y-1">
+                <p class="font-bold">বিশেষ সুবিধাসমূহ:</p>
+                <p>• নতুন অ্যাকাউন্ট খুললেই ১০০ টাকা ফ্রি বোনাস।</p>
+                <p>• ১০ জন বন্ধুকে রেফার করলে ৫,০০০ টাকা বোনাস।</p>
+                <p>• সর্বনিম্ন রিচার্জ ১,০০০ টাকা (শুধুমাত্র বিকাশ সেন্ড মানি: 01622932025)।</p>
+                <p>• সর্বনিম্ন উত্তোলন ২০০ টাকা (সরাসরি আপনার নিজস্ব নাম্বারে)।</p>
+            </div>
+
+            <button onclick="closeModal('modal-task-details'); switchTab('invest');" class="w-full mt-4 py-3 rounded-xl navy-gradient text-white font-bold text-sm">
+                এখনই ভিআইপি প্ল্যান কিনুন
+            </button>
+        </div>
+    </div>
+
+    <!-- 4. CERTIFICATES & ABOUT MODAL (সার্টিফিকেট ও তথ্য) -->
+    <div id="modal-certificates" class="fixed inset-0 bg-black/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-[#0f294a]">BD earning সার্টিফিকেট ও অনুমোদন</h3>
+                <button onclick="closeModal('modal-certificates')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            </div>
+
+            <div class="mt-4 space-y-4">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    <strong>BD earning</strong> একটি নিবন্ধিত ডিজিটাল অ্যাডভার্টাইজিং ও টাস্ক আর্নিং প্ল্যাটফর্ম। আমাদের অফিশিয়াল নিবন্ধন ও অনুমোদনের সার্টিফিকেট নিচে দেওয়া হলো:
+                </p>
+
+                <!-- Certificate 1 SVG Graphic -->
+                <div class="border-4 border-double border-amber-500/70 bg-amber-50/30 rounded-2xl p-4 text-center relative">
+                    <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Certificate of Incorporation</div>
+                    <h4 class="text-base font-bold text-[#0f294a] mt-1">BD EARNING DIGITAL LTD.</h4>
+                    <p class="text-[11px] text-slate-600 mt-1">নিবন্ধন নং: BDE-2026-884920</p>
+                    <p class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                        এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, BD earning ডিজিটাল মার্কেটিং ও অনলাইন টাস্ক প্ল্যাটফর্ম হিসেবে বৈধভাবে পরিচালিত হচ্ছে।
+                    </p>
+                    <div class="mt-3 pt-2 border-t border-amber-200/60 flex items-center justify-between text-[10px] text-slate-500">
+                        <span>ইস্যু তারিখ: ১০ জানুয়ারি ২০২৬</span>
+                        <span class="font-bold text-emerald-700">✓ ভেরিফায়েড সনদ</span>
+                    </div>
+                </div>
+
+                <!-- Certificate 2 SVG Graphic -->
+                <div class="border-2 border-[#13315c]/30 bg-slate-50 rounded-2xl p-4 text-center">
+                    <div class="text-[10px] uppercase tracking-widest text-[#13315c] font-bold">E-Commerce & Digital Service License</div>
+                    <h4 class="text-sm font-bold text-[#0f294a] mt-1">ডিজিটাল সার্ভিস অনুমোদন পত্র</h4>
+                    <p class="text-[11px] text-slate-600 mt-1">লাইসেন্স কোড: DS-BD-01622932025</p>
+                    <div class="mt-2 inline-block bg-emerald-100 text-emerald-800 text-[11px] font-bold px-3 py-1 rounded-full">
+                        ১০০% নিরাপদ লেনদেন নিশ্চিতকৃত
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. HOW TO EARN GUIDE MODAL -->
+    <div id="modal-guide" class="fixed inset-0 bg-black/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-[#0f294a]">কিভাবে দ্রুত টাকা আয় করবেন?</h3>
+                <button onclick="closeModal('modal-guide')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            </div>
+            <div class="mt-4 space-y-3 text-xs text-slate-700 leading-relaxed">
+                <div class="p-3 bg-slate-50 rounded-xl">
+                    <strong class="text-[#0f294a] block mb-1">ধাপ ১: রিচার্জ করুন</strong>
+                    রিচার্জ বাটনে ক্লিক করে অফিশিয়াল বিকাশ নাম্বার (<strong>01622932025</strong>)-এ সেন্ড মানি করে আপনার ব্যালেন্স যোগ করুন (সর্বনিম্ন ১,০০০ টাকা)।
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl">
+                    <strong class="text-[#0f294a] block mb-1">ধাপ ২: ভিআইপি প্ল্যান আনলক করুন</strong>
+                    "বিনিয়োগ" ট্যাবে গিয়ে ১,০০০ টাকা, ৩,০০০ টাকা, ৫,০০০ টাকা বা ১০,০০০ টাকার ভিআইপি প্ল্যান কিনুন।
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl">
+                    <strong class="text-[#0f294a] block mb-1">ধাপ ৩: প্রতিদিন টাস্ক সম্পন্ন করুন</strong>
+                    "টাস্ক" ট্যাবে গিয়ে প্রতিদিন এক ক্লিকে কাজ সম্পন্ন করে দৈনিক ১০০ থেকে ৬৩০+ টাকা পর্যন্ত আয় করুন।
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <strong class="text-amber-900 block mb-1">ধাপ ৪: রেফার বোনাস</strong>
+                    ১০ জন বন্ধুকে আপনার রেফার কোডে জয়েন করালেই পাবেন ৫,০০০ টাকা বোনাস!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. RECORDS MODAL (রিচার্জ ও প্রত্যাহারের রেকর্ড) -->
+    <div id="modal-records" class="fixed inset-0 bg-black/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-[#0f294a]">লেনদেনের রেকর্ড</h3>
+                <button onclick="closeModal('modal-records')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            </div>
+
+            <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl my-3">
+                <button id="rec-tab-recharge" onclick="switchRecordView('recharge')" class="py-2 text-xs font-bold rounded-lg bg-[#13315c] text-white">রিচার্জ রেকর্ড</button>
+                <button id="rec-tab-withdraw" onclick="switchRecordView('withdraw')" class="py-2 text-xs font-bold rounded-lg text-slate-600">প্রত্যাহারের রেকর্ড</button>
+            </div>
+
+            <div id="records-list-container" class="space-y-2.5 min-h-[160px]">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. TELEGRAM SUPPORT MODAL -->
+    <div id="modal-telegram" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-[400px] rounded-3xl p-5 text-center">
+            <div class="w-16 h-16 rounded-full bg-sky-500 text-white flex items-center justify-center mx-auto mb-3 shadow-md">
+                <svg class="w-9 h-9 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.07.02.21 0 .32z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-[#0f294a]">BD earning টেলিগ্রাম সাপোর্ট</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                আমাদের টেলিগ্রাম চ্যানেল ও সাপোর্ট গ্রুপে যুক্ত হয়ে সরাসরি মেসেজ দিতে নিচের নাম্বারটি ব্যবহার করুন:
+            </p>
+            <div class="my-4 bg-sky-50 border border-sky-200 rounded-xl p-3 flex items-center justify-between">
+                <input id="tg-support-num" type="text" readonly value="01622932025" class="font-bold text-base text-sky-800 bg-transparent focus:outline-none w-36">
+                <button onclick="copyText('tg-support-num', 'টেলিগ্রাম সাপোর্ট নাম্বার 01622932025 কপি হয়েছে!')" class="bg-sky-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg">কপি করুন</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="closeModal('modal-telegram')" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">বন্ধ করুন</button>
+                <a href="https://t.me/+8801622932025" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-sky-600 text-white font-bold text-xs flex items-center justify-center">টেলিগ্রামে যান</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Official VIP Plans matching all user specifications
+        const VIP_PLANS = [
+            {
+                id: 'vip1',
+                name: 'VIP 1 স্টার্টার প্ল্যান',
+                price: 1000,
+                dailyIncome: 100,
+                duration: 365,
+                badge: 'জনপ্রিয়'
+            },
+            {
+                id: 'vip2',
+                name: 'VIP 2 সিলভার প্ল্যান',
+                price: 3000,
+                dailyIncome: 230,
+                duration: 365,
+                badge: 'সেরা ভ্যালু'
+            },
+            {
+                id: 'vip3',
+                name: 'VIP 3 গোল্ড প্ল্যান',
+                price: 5000,
+                dailyIncome: 400,
+                duration: 365,
+                badge: 'প্রিমিয়াম'
+            },
+            {
+                id: 'vip4',
+                name: 'VIP 4 ডায়মন্ড প্ল্যান',
+                price: 10000,
+                dailyIncome: 630,
+                duration: 365,
+                badge: 'হাই ইনকাম'
+            },
+            {
+                id: 'vip5',
+                name: 'VIP 5 রয়্যাল প্ল্যান',
+                price: 20000,
+                dailyIncome: 1350,
+                duration: 365,
+                badge: 'সর্বোচ্চ আয়'
+            }
+        ];
+
+        const STORAGE_KEY = 'bd_earning_app_state_v1';
+        let authMode = 'register';
+        let currentRecordView = 'recharge';
+
+        // Default / Initial State Helper
+        function getAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveAppState(state) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                showToast('ডেটা সংরক্ষণে সমস্যা হয়েছে', 'error');
+            }
+        }
+
+        // Custom Toast Notification (No alert() used anywhere)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-red-600' : (type === 'info' ? 'bg-[#13315c]' : 'bg-emerald-600');
+            toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between transition-all duration-300`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Clipboard Copy Helper using execCommand fallback
+        function copyText(inputId, successMsg) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (err) {
+                showToast('কপি করা হয়েছে: ' + input.value, 'info');
+            }
+            window.getSelection().removeAllRanges();
+        }
+
+        // Initialize App on Load
+        window.onload = function () {
+            const state = getAppState();
+            if (state && state.isLoggedIn && state.user) {
+                showMainApp();
+            } else {
+                showAuthScreen();
+            }
+        };
+
+        // Switch between Register and Login tabs
+        function switchAuthMode(mode) {
+            authMode = mode;
+            const regBtn = document.getElementById('tab-btn-register');
+            const logBtn = document.getElementById('tab-btn-login');
+            const nameGroup = document.getElementById('name-field-group');
+            const refGroup = document.getElementById('ref-field-group');
+            const submitBtn = document.getElementById('auth-submit-btn');
+
+            if (mode === 'register') {
+                regBtn.className = 'py-2.5 text-sm font-semibold rounded-lg bg-[#13315c] text-white transition';
+                logBtn.className = 'py-2.5 text-sm font-semibold rounded-lg text-slate-600 transition';
+                nameGroup.classList.remove('hidden');
+                refGroup.classList.remove('hidden');
+                submitBtn.textContent = 'অ্যাকাউন্ট খুলুন ও ১০০ টাকা বোনাস নিন';
+            } else {
+                logBtn.className = 'py-2.5 text-sm font-semibold rounded-lg bg-[#13315c] text-white transition';
+                regBtn.className = 'py-2.5 text-sm font-semibold rounded-lg text-slate-600 transition';
+                nameGroup.classList.add('hidden');
+                refGroup.classList.add('hidden');
+                submitBtn.textContent = 'লগইন করুন';
+            }
+        }
+
+        // Handle Account Registration / Login
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const phone = document.getElementById('auth-phone').value.trim();
+            const password = document.getElementById('auth-password').value.trim();
+            const name = document.getElementById('auth-name').value.trim() || 'BD সদস্য';
+
+            if (!/^01[3-9]\d{8}$/.test(phone)) {
+                showToast('সঠিক ১১ ডিজিটের বাংলাদেশি মোবাইল নাম্বার দিন', 'error');
+                return;
+            }
+
+            let state = getAppState();
+
+            if (authMode === 'register') {
+                // Create new account with instant 100 Tk Signup Bonus!
+                const randomCode = 'BD' + phone.slice(-4) + Math.floor(10 + Math.random() * 89);
+                const nowStr = new Date().toLocaleString('bn-BD');
+
+                state = {
+                    isLoggedIn: true,
+                    user: {
+                        name: name,
+                        phone: phone,
+                        password: password,
+                        refCode: randomCode
+                    },
+                    wallet: {
+                        personalBalance: 100, // Instant 100 Tk signup bonus
+                        incomeBalance: 100,
+                        totalIncome: 100,
+                        taskIncome: 0,
+                        teamCommission: 0,
+                        todayReward: 0
+                    },
+                    unlockedPlans: [], // array of { planId, unlockedAt, lastClaimDate }
+                    referralsCount: 0,
+                    milestoneClaimed: false,
+                    recharges: [],
+                    withdrawals: [],
+                    messages: [
+                        {
+                            title: 'অভিনন্দন! ১০০ টাকা স্বাগতম বোনাস যুক্ত হয়েছে',
+                            body: 'BD earning-এ নতুন অ্যাকাউন্ট খোলার জন্য আপনার ওয়ালেটে ১০০ টাকা ফ্রি বোনাস যোগ করা হয়েছে।',
+                            time: nowStr
+                        },
+                        {
+                            title: 'ভিআইপি প্ল্যান আপগ্রেড নোটিশ',
+                            body: 'বিকাশ সেন্ড মানি (01622932025) করে ভিআইপি প্ল্যান আনলক করুন এবং প্রতিদিন নিশ্চিত আয় করুন।',
+                            time: nowStr
+                        }
+                    ]
+                };
+
+                saveAppState(state);
+                showToast('অভিনন্দন! অ্যাকাউন্ট খোলা হয়েছে এবং ১০০ টাকা বোনাস যোগ হয়েছে!', 'success');
+                showMainApp();
+            } else {
+                // Login check
+                if (state && state.user && state.user.phone === phone && state.user.password === password) {
+                    state.isLoggedIn = true;
+                    saveAppState(state);
+                    showToast('সফলভাবে লগইন হয়েছে!', 'success');
+                    showMainApp();
+                } else if (!state) {
+                    showToast('কোনো অ্যাকাউন্ট পাওয়া যায়নি। অনুগ্রহ করে নতুন অ্যাকাউন্ট খুলুন।', 'error');
+                    switchAuthMode('register');
+                } else {
+                    showToast('মোবাইল নাম্বার বা পাসওয়ার্ড ভুল হয়েছে!', 'error');
+                }
+            }
+        }
+
+        function handleLogout() {
+            const state = getAppState();
+            if (state) {
+                state.isLoggedIn = false;
+                saveAppState(state);
+            }
+            showToast('লগআউট সম্পন্ন হয়েছে', 'info');
+            showAuthScreen();
+        }
+
+        function showAuthScreen() {
+            document.getElementById('auth-screen').classList.remove('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+        }
+
+        function showMainApp() {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            renderAll();
+            switchTab('home');
+        }
+
+        // Bottom Navigation Switcher
+        function switchTab(tabName) {
+            const tabs = ['home', 'tasks', 'team', 'invest', 'account'];
+            tabs.forEach(t => {
+                const view = document.getElementById('view-' + t);
+                const nav = document.getElementById('nav-' + t);
+                if (t === tabName) {
+                    view.classList.remove('hidden');
+                    nav.classList.remove('text-slate-400');
+                    nav.classList.add('text-[#13315c]');
+                } else {
+                    view.classList.add('hidden');
+                    nav.classList.remove('text-[#13315c]');
+                    nav.classList.add('text-slate-400');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderAll();
+        }
+
+        // Modal Helpers
+        function openModal(id) {
+            const state = getAppState();
+            if (id === 'modal-withdraw' && state) {
+                document.getElementById('withdraw-available-bal').textContent = '৳ ' + state.wallet.incomeBalance;
+            }
+            if (id === 'modal-task-details') {
+                renderTaskDetailsModal();
+            }
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function openTelegramModal() {
+            openModal('modal-telegram');
+        }
+
+        // Render All UI Components from State
+        function renderAll() {
+            const state = getAppState();
+            if (!state) return;
+
+            // 1. Account Tab Data
+            document.getElementById('acc-user-name').textContent = state.user.name;
+            document.getElementById('acc-user-phone').textContent = state.user.phone;
+            document.getElementById('acc-active-count').textContent = state.unlockedPlans.length + ' টি';
+            document.getElementById('acc-vip-badge').textContent = state.unlockedPlans.length > 0 ? `VIP ${state.unlockedPlans.length} সদস্য` : 'নতুন সদস্য';
+
+            document.getElementById('acc-total-income').textContent = state.wallet.totalIncome;
+            document.getElementById('acc-task-income').textContent = state.wallet.taskIncome;
+            document.getElementById('acc-team-income').textContent = state.wallet.teamCommission;
+            document.getElementById('acc-today-reward').textContent = 'Tk ' + state.wallet.todayReward;
+            document.getElementById('acc-personal-wallet').textContent = 'Tk ' + state.wallet.personalBalance;
+            document.getElementById('acc-income-wallet').textContent = 'Tk ' + state.wallet.incomeBalance;
+            document.getElementById('tasks-today-earned').textContent = '৳ ' + state.wallet.todayReward;
+
+            // 2. Team Tab Data
+            document.getElementById('team-income-val').textContent = '৳ ' + state.wallet.teamCommission;
+            document.getElementById('team-members-val').textContent = state.referralsCount;
+            document.getElementById('ref-link-input').value = `https://bdearning.com/register?code=${state.user.refCode}`;
+            document.getElementById('ref-code-input').value = state.user.refCode;
+
+            const pct = Math.min(100, (state.referralsCount / 10) * 100);
+            document.getElementById('ref-progress-bar').style.width = pct + '%';
+            document.getElementById('ref-progress-text').textContent = `${state.referralsCount} / ১০ জন`;
+
+            // 3. Message Center
+            const msgList = document.getElementById('message-center-list');
+            msgList.innerHTML = state.messages.map(m => `
+                <div class="py-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold text-[#0f294a]">${m.title}</h4>
+                        <span class="text-[10px] text-slate-400">${m.time.split(',')[0]}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">${m.body}</p>
+                </div>
+            `).join('');
+
+            // 4. VIP Plans List (Invest Tab)
+            renderVipPlans(state);
+
+            // 5. Active Tasks List (Tasks Tab)
+            renderActiveTasks(state);
+        }
+
+        function renderVipPlans(state) {
+            const container = document.getElementById('vip-plans-list');
+            container.innerHTML = VIP_PLANS.map(plan => {
+                const isUnlocked = state.unlockedPlans.some(p => p.planId === plan.id);
+                return `
+                    <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-[#0f294a]">${plan.name}</h3>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isUnlocked ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-50 text-[#13315c]'}">
+                                ${isUnlocked ? '✓ আনলক করা আছে' : plan.badge}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl navy-gradient flex flex-col items-center justify-center text-white shrink-0 shadow-sm">
+                                <span class="text-[10px] text-amber-300 font-bold">BD</span>
+                                <span class="text-xs font-bold">earning</span>
+                            </div>
+
+                            <div class="flex-1 space-y-1">
+                                <div class="text-sm font-bold text-red-600">দৈনিক লাভ: ৳ ${plan.dailyIncome}.00</div>
+                                <div class="text-xs text-slate-500">সময়সীমা (দিন): ${plan.duration} দিন</div>
+                                <div class="text-xs font-semibold text-slate-700">প্ল্যান মূল্য: ৳ ${plan.price.toLocaleString('en-US')}.00</div>
+                            </div>
+                        </div>
+
+                        <div class="w-full bg-slate-100 h-2 rounded-full mt-3.5 overflow-hidden">
+                            <div class="bg-[#13315c] h-full rounded-full" style="width: ${isUnlocked ? '100%' : '35%'}"></div>
+                        </div>
+
+                        <button onclick="unlockVipPlan('${plan.id}')" class="w-full mt-4 py-3 rounded-xl font-bold text-sm shadow-sm transition active:scale-[0.99] ${isUnlocked ? 'bg-emerald-600 text-white' : 'navy-gradient text-white'}">
+                            ${isUnlocked ? 'টাস্ক সম্পন্ন করুন' : `আপগ্রেড করুন (৳ ${plan.price})`}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function unlockVipPlan(planId) {
+            const state = getAppState();
+            if (!state) return;
+
+            const plan = VIP_PLANS.find(p => p.id === planId);
+            if (!plan) return;
+
+            const alreadyUnlocked = state.unlockedPlans.some(p => p.planId === planId);
+            if (alreadyUnlocked) {
+                switchTab('tasks');
+                return;
+            }
+
+            // Check balance (combine personal + income balance or personal wallet)
+            if (state.wallet.personalBalance < plan.price) {
+                showToast(`পর্যাপ্ত ব্যালেন্স নেই! অনুগ্রহ করে প্রথমে ৳${plan.price} রিচার্জ করুন।`, 'error');
+                setRechargeAmount(plan.price);
+                openModal('modal-recharge');
+                return;
+            }
+
+            // Deduct price and unlock plan
+            state.wallet.personalBalance -= plan.price;
+            state.unlockedPlans.push({
+                planId: plan.id,
+                unlockedAt: new Date().toLocaleDateString('bn-BD'),
+                lastClaimDate: null
+            });
+
+            state.messages.unshift({
+                title: `${plan.name} সফলভাবে আনলক হয়েছে!`,
+                body: `আপনি ৳${plan.price} দিয়ে ${plan.name} কিনেছেন। এখন প্রতিদিন ৳${plan.dailyIncome} করে টাস্ক থেকে আয় করতে পারবেন।`,
+                time: new Date().toLocaleString('bn-BD')
+            });
+
+            saveAppState(state);
+            showToast(`অভিনন্দন! ${plan.name} আনলক হয়েছে!`, 'success');
+            renderAll();
+            switchTab('tasks');
+        }
+
+        function renderActiveTasks(state) {
+            const container = document.getElementById('active-tasks-container');
+            const todayStr = new Date().toDateString();
+
+            if (state.unlockedPlans.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 text-center card-shadow space-y-3">
+                        <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <h3 class="text-base font-bold text-[#0f294a]">কোনো ভিআইপি প্ল্যান আনলক করা নেই</h3>
+                        <p class="text-xs text-slate-500">দৈনিক ইনকাম শুরু করতে নিচের বাটনে ক্লিক করে একটি ভিআইপি প্ল্যান কিনুন।</p>
+                        <button onclick="switchTab('invest')" class="px-6 py-2.5 rounded-xl navy-gradient text-white text-xs font-bold shadow-sm">
+                            ভিআইপি প্ল্যান দেখুন
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.unlockedPlans.map(item => {
+                const plan = VIP_PLANS.find(p => p.id === item.planId);
+                if (!plan) return '';
+                const claimedToday = item.lastClaimDate === todayStr;
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">সক্রিয় প্ল্যান</span>
+                                <h3 class="text-base font-bold text-[#0f294a] mt-1">${plan.name}</h3>
+                                <p class="text-xs text-slate-500">দৈনিক পুরস্কার: <strong class="text-emerald-600">৳ ${plan.dailyIncome}</strong></p>
+                            </div>
+                            <button onclick="claimDailyTask('${plan.id}')" ${claimedToday ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-xs font-bold transition ${claimedToday ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'navy-gradient text-white shadow-sm active:scale-95'}">
+                                ${claimedToday ? 'আজকের কাজ সম্পন্ন ✓' : `কাজ সম্পন্ন করুন (+৳${plan.dailyIncome})`}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function claimDailyTask(planId) {
+            const state = getAppState();
+            if (!state) return;
+
+            const todayStr = new Date().toDateString();
+            const userPlan = state.unlockedPlans.find(p => p.planId === planId);
+            const plan = VIP_PLANS.find(p => p.id === planId);
+
+            if (!userPlan || !plan) return;
+            if (userPlan.lastClaimDate === todayStr) {
+                showToast('আপনি আজকের টাস্ক ইতিমধ্যে সম্পন্ন করেছেন!', 'info');
+                return;
+            }
+
+            userPlan.lastClaimDate = todayStr;
+            state.wallet.incomeBalance += plan.dailyIncome;
+            state.wallet.totalIncome += plan.dailyIncome;
+            state.wallet.taskIncome += plan.dailyIncome;
+            state.wallet.todayReward += plan.dailyIncome;
+
+            saveAppState(state);
+            showToast(`অভিনন্দন! দৈনিক টাস্ক সম্পন্ন করে ৳${plan.dailyIncome} আয় করেছেন!`, 'success');
+            renderAll();
+        }
+
+        // Recharge Handling (Minimum 1000 Tk, Only bKash Send Money to 01622932025)
+        function setRechargeAmount(amt) {
+            document.getElementById('recharge-amount').value = amt;
+        }
+
+        function handleRechargeSubmit(e) {
+            e.preventDefault();
+            const amount = parseInt(document.getElementById('recharge-amount').value, 10);
+            const sender = document.getElementById('recharge-sender').value.trim();
+            const trxId = document.getElementById('recharge-trxid').value.trim().toUpperCase();
+
+            if (isNaN(amount) || amount < 1000) {
+                showToast('সর্বনিম্ন রিচার্জ ১,০০০ টাকা!', 'error');
+                return;
+            }
+            if (!/^01[3-9]\d{8}$/.test(sender)) {
+                showToast('সঠিক ১১ ডিজিটের বিকাশ নাম্বার দিন', 'error');
+                return;
+            }
+            if (trxId.length < 5) {
+                showToast('সঠিক ট্রানজেকশন আইডি (TrxID) লিখুন', 'error');
+                return;
+            }
+
+            const state = getAppState();
+            if (!state) return;
+
+            // Credit Personal Wallet so user can immediately unlock VIP plans
+            state.wallet.personalBalance += amount;
+            state.recharges.unshift({
+                amount: amount,
+                sender: sender,
+                trxId: trxId,
+                toNumber: '01622932025',
+                method: 'বিকাশ সেন্ড মানি',
+                status: 'সফল',
+                date: new Date().toLocaleString('bn-BD')
+            });
+
+            state.messages.unshift({
+                title: `৳${amount} রিচার্জ সফল হয়েছে`,
+                body: `বিকাশ সেন্ড মানি (TrxID: ${trxId}) এর মাধ্যমে আপনার ব্যক্তিগত ওয়ালেটে ৳${amount} যোগ হয়েছে।`,
+                time: new Date().toLocaleString('bn-BD')
+            });
+
+            saveAppState(state);
+            closeModal('modal-recharge');
+            e.target.reset();
+            showToast(`৳${amount} রিচার্জ সফলভাবে আপনার ওয়ালেটে যুক্ত হয়েছে!`, 'success');
+            renderAll();
+        }
+
+        // Withdraw Handling (Minimum 200 Tk, User's own number)
+        function handleWithdrawSubmit(e) {
+            e.preventDefault();
+            const phone = document.getElementById('withdraw-phone').value.trim();
+            const amount = parseInt(document.getElementById('withdraw-amount').value, 10);
+
+            if (!/^01[3-9]\d{8}$/.test(phone)) {
+                showToast('আপনার নিজস্ব সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন', 'error');
+                return;
+            }
+            if (isNaN(amount) || amount < 200) {
+                showToast('সর্বনিম্ন উত্তোলন ২০০ টাকা!', 'error');
+                return;
+            }
+
+            const state = getAppState();
+            if (!state) return;
+
+            if (state.wallet.incomeBalance < amount) {
+                showToast('আপনার আয় ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই!', 'error');
+                return;
+            }
+
+            state.wallet.incomeBalance -= amount;
+            state.withdrawals.unshift({
+                amount: amount,
+                phone: phone,
+                method: 'বিকাশ পার্সোনাল',
+                status: 'প্রক্রিয়াধীন',
+                date: new Date().toLocaleString('bn-BD')
+            });
+
+            state.messages.unshift({
+                title: `৳${amount} উত্তোলন অনুরোধ গৃহীত`,
+                body: `আপনার নিজস্ব নাম্বার (${phone})-এ ৳${amount} পাঠানোর অনুরোধ জমা হয়েছে।`,
+                time: new Date().toLocaleString('bn-BD')
+            });
+
+            saveAppState(state);
+            closeModal('modal-withdraw');
+            e.target.reset();
+            showToast(`৳${amount} উত্তোলনের অনুরোধ সফলভাবে পাঠানো হয়েছে!`, 'success');
+            renderAll();
+        }
+
+        // Task Details Breakdown Modal
+        function renderTaskDetailsModal() {
+            const container = document.getElementById('task-details-breakdown');
+            container.innerHTML = VIP_PLANS.map(plan => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <div>
+                        <div class="text-xs font-bold text-[#0f294a]">${plan.name}</div>
+                        <div class="text-[11px] text-slate-500">প্ল্যান মূল্য: <strong class="text-slate-800">৳ ${plan.price.toLocaleString('en-US')} টাকা</strong></div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs font-bold text-emerald-600 block">দৈনিক ৳ ${plan.dailyIncome} টাকা</span>
+                        <span class="text-[10px] text-slate-400">মেয়াদ ৩৬৫ দিন</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Records Modal Logic
+        function openRecordsTab(type) {
+            openModal('modal-records');
+            switchRecordView(type);
+        }
+
+        function switchRecordView(type) {
+            currentRecordView = type;
+            const recBtn = document.getElementById('rec-tab-recharge');
+            const witBtn = document.getElementById('rec-tab-withdraw');
+            const container = document.getElementById('records-list-container');
+            const state = getAppState();
+
+            if (type === 'recharge') {
+                recBtn.className = 'py-2 text-xs font-bold rounded-lg bg-[#13315c] text-white';
+                witBtn.className = 'py-2 text-xs font-bold rounded-lg text-slate-600';
+
+                if (!state || state.recharges.length === 0) {
+                    container.innerHTML = `<p class="text-center text-xs text-slate-400 py-10">এখনো কোনো রিচার্জ রেকর্ড নেই</p>`;
+                    return;
+                }
+                container.innerHTML = state.recharges.map(r => `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-[#0f294a]">${r.method} (${r.sender})</div>
+                            <div class="text-[11px] text-slate-500">TrxID: ${r.trxId} • ${r.date}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-bold text-emerald-600">+৳ ${r.amount}</div>
+                            <span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">${r.status}</span>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                witBtn.className = 'py-2 text-xs font-bold rounded-lg bg-[#13315c] text-white';
+                recBtn.className = 'py-2 text-xs font-bold rounded-lg text-slate-600';
+
+                if (!state || state.withdrawals.length === 0) {
+                    container.innerHTML = `<p class="text-center text-xs text-slate-400 py-10">এখনো কোনো প্রত্যাহারের রেকর্ড নেই</p>`;
+                    return;
+                }
+                container.innerHTML = state.withdrawals.map(w => `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-[#0f294a]">${w.method} (${w.phone})</div>
+                            <div class="text-[11px] text-slate-500">${w.date}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-bold text-red-600">-৳ ${w.amount}</div>
+                            <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-semibold">${w.status}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Referral 10 Friends Milestone Claim
+        function claimReferralMilestone() {
+            const state = getAppState();
+            if (!state) return;
+
+            if (state.referralsCount < 10) {
+                showToast(`বোনাস পেতে আরও ${10 - state.referralsCount} জন বন্ধুকে রেফার করুন!`, 'info');
+                return;
+            }
+            if (state.milestoneClaimed) {
+                showToast('আপনি ইতিমধ্যে ৫,০০০ টাকা রেফারেল বোনাস গ্রহণ করেছেন!', 'info');
+                return;
+            }
+
+            state.milestoneClaimed = true;
+            state.wallet.incomeBalance += 5000;
+            state.wallet.totalIncome += 5000;
+            state.wallet.teamCommission += 5000;
+            saveAppState(state);
+            showToast('অভিনন্দন! ৫,০০০ টাকা রেফারেল বোনাস আপনার ওয়ালেটে যুক্ত হয়েছে!', 'success');
+            renderAll();
+        }
+    </script>
+</body>
+</html>
